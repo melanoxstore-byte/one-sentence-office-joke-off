@@ -24,8 +24,8 @@ from pathlib import Path
 MAX_CHARS = 199
 
 EXPECTED = (
-    "Our team building exercise was trust falls, which is how I learned "
-    "my manager's arms are purely decorative."
+    "My 1:1s get cancelled so often that my manager and I now talk "
+    "only through the decline button."
 )
 
 

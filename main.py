@@ -4,7 +4,7 @@
 Usage:
     python3 main.py
 
-Writes exactly one line (107 characters) to /output/entry.txt and
+Writes exactly one line (94 characters) to /output/entry.txt and
 nothing else. The line is guarded by the gate invariant: if it ever
 leaves the 1-199 character window, the program refuses to write it
 instead of silently emitting an invalid entry.
@@ -21,8 +21,8 @@ from pathlib import Path
 MAX_CHARS = 199
 
 LINE = (
-    "Our team building exercise was trust falls, which is how I learned "
-    "my manager's arms are purely decorative."
+    "My 1:1s get cancelled so often that my manager and I now talk "
+    "only through the decline button."
 )
 
 OUTPUT_DIR = Path(os.environ.get("JOKE_OUTPUT_DIR", "/output"))
@@ -37,12 +37,10 @@ def main() -> int:
         )
         return 1
     if "\n" in LINE or LINE != LINE.strip() or not LINE.strip():
-        print("error: line must be a single non-blank line",
-              file=sys.stderr)
+        print("error: line must be a single non-blank line", file=sys.stderr)
         return 1
     if LINE.count(".") != 1:
-        print("error: line must be exactly one sentence",
-              file=sys.stderr)
+        print("error: line must be exactly one sentence", file=sys.stderr)
         return 1
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUTPUT_DIR / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
